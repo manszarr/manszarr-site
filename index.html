@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Манзар (@manszarr) — Официальные ссылки</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение современных шрифтов Inter и Unbounded -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Базовые переменные и глубокий чёрный фон */
+        :root {
+            --bg-obsidian: #040407;
+            --card-glass: rgba(14, 15, 22, 0.62);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-obsidian);
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-display {
+            font-family: 'Unbounded', sans-serif;
+        }
+
+        /* Тонкая архитектурная сетка на фоне с виньеткой */
+        .bg-grid-pattern {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+        }
+
+        /* Анимированные неоновые сферы (Aurora Orbs) */
+        @keyframes floatOrb1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(60px, -50px) scale(1.12); }
+            66% { transform: translate(-40px, 40px) scale(0.92); }
+        }
+
+        @keyframes floatOrb2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-70px, 45px) scale(1.08); }
+            66% { transform: translate(50px, -60px) scale(0.94); }
+        }
+
+        @keyframes floatOrb3 {
+            0%, 100% { transform: translate(-50%, 0) scale(1); }
+            50% { transform: translate(-45%, -40px) scale(1.15); }
+        }
+
+        .orb-1 { animation: floatOrb1 16s ease-in-out infinite; }
+        .orb-2 { animation: floatOrb2 20s ease-in-out infinite; }
+        .orb-3 { animation: floatOrb3 14s ease-in-out infinite; }
+
+        /* Статичная неоновая обводка вокруг аватара */
+        .avatar-frame {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(0, 242, 234, 0.65), rgba(236, 72, 153, 0.75));
+            box-shadow: 0 0 32px -4px rgba(99, 102, 241, 0.45);
+        }
+
+        /* Переливающийся градиент заголовка */
+        @keyframes shimmerText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .text-shimmer {
+            background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 30%, #ffffff 55%, #a5f3fc 80%, #ffffff 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 6s ease-in-out infinite;
+        }
+
+        /* Главная стеклянная карточка (Glassmorphism) */
+        .main-glass-card {
+            background: linear-gradient(165deg, rgba(20, 22, 34, 0.72) 0%, rgba(10, 11, 17, 0.86) 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 
+                0 30px 90px -15px rgba(0, 0, 0, 0.9),
+                0 0 60px -20px rgba(99, 102, 241, 0.22),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        }
+
+        /* Интерактивные кнопки соцсетей с эффектом прожектора и 3D-откликом */
+        .social-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.3s ease, 
+                        background-color 0.3s ease,
+                        box-shadow 0.35s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        /* Световой блик, следующий за курсором */
+        .social-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                var(--glow-color, rgba(255, 255, 255, 0.12)),
+                transparent 65%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .social-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Световой просвет (Shimmer Sweep) при наведении */
+        .social-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(
+                105deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.08) 50%,
+                transparent 80%
+            );
+            transform: skewX(-20deg);
+            transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .social-card:hover::after {
+            left: 160%;
+        }
+
+        .social-card:hover {
+            background: rgba(255, 255, 255, 0.055);
+            border-color: var(--border-hover, rgba(255, 255, 255, 0.25));
+            box-shadow: 0 14px 36px -10px var(--shadow-hover, rgba(0, 0, 0, 0.7));
+        }
+
+        .social-card:active {
+            transform: scale(0.985) !important;
+        }
+
+        /* Состояние раскрытого описания на узких экранах (когда текст не помещался в 1 строку) */
+        .social-card .card-subtitle {
+            transition: color 0.25s ease;
+        }
+
+        .social-card.is-expanded .card-subtitle {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: unset !important;
+            line-height: 1.4;
+            color: #e4e4e7;
+        }
+
+        .social-card.is-expanded .card-arrow {
+            background-color: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.32);
+            color: #ffffff;
+            transform: scale(1.06);
+        }
+
+        /* Индивидуальные неоновые акценты для каждой платформы */
+        .card-youtube {
+            --glow-color: rgba(255, 0, 51, 0.22);
+            --border-hover: rgba(255, 0, 51, 0.55);
+            --shadow-hover: rgba(255, 0, 51, 0.28);
+        }
+
+        .card-tiktok {
+            --glow-color: rgba(0, 242, 234, 0.20);
+            --border-hover: rgba(0, 242, 234, 0.55);
+            --shadow-hover: rgba(255, 0, 80, 0.25);
+        }
+
+        .card-telegram {
+            --glow-color: rgba(38, 165, 228, 0.24);
+            --border-hover: rgba(38, 165, 228, 0.58);
+            --shadow-hover: rgba(38, 165, 228, 0.28);
+        }
+
+        .card-roblox {
+            --glow-color: rgba(165, 180, 252, 0.22);
+            --border-hover: rgba(199, 210, 254, 0.55);
+            --shadow-hover: rgba(129, 140, 248, 0.26);
+        }
+
+        .card-clan {
+            --glow-color: rgba(212, 216, 226, 0.16);
+            --border-hover: rgba(228, 228, 231, 0.52);
+            --shadow-hover: rgba(212, 216, 226, 0.22);
+        }
+
+        .card-donate {
+            --glow-color: rgba(245, 158, 11, 0.24);
+            --border-hover: rgba(251, 146, 60, 0.6);
+            --shadow-hover: rgba(245, 158, 11, 0.28);
+        }
+
+        .card-coop-bot {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(56, 189, 248, 0.06) 100%);
+            border-color: rgba(139, 92, 246, 0.24);
+            --glow-color: rgba(139, 92, 246, 0.28);
+            --border-hover: rgba(167, 139, 250, 0.65);
+            --shadow-hover: rgba(139, 92, 246, 0.32);
+        }
+
+        .card-coop-mail {
+            --glow-color: rgba(16, 185, 129, 0.2);
+            --border-hover: rgba(52, 211, 153, 0.5);
+            --shadow-hover: rgba(16, 185, 129, 0.22);
+        }
+
+        /* Плавное поэтапное появление элементов при загрузке */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.06s; }
+        .delay-2 { animation-delay: 0.13s; }
+        .delay-3 { animation-delay: 0.20s; }
+        .delay-4 { animation-delay: 0.27s; }
+        .delay-5 { animation-delay: 0.34s; }
+        .delay-6 { animation-delay: 0.41s; }
+        .delay-7 { animation-delay: 0.48s; }
+        .delay-8 { animation-delay: 0.55s; }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-10 sm:py-14 selection:bg-indigo-500/30 selection:text-white">
+
+    <!-- Интерактивный Canvas-фон с частицами и световыми связями -->
+    <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Фоновые неоновые сферы и сетка -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="bg-grid-pattern absolute inset-0"></div>
+        <!-- Верхнее индиго-фиолетовое свечение -->
+        <div class="orb-1 absolute -top-24 left-1/4 w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] rounded-full bg-indigo-600/20 blur-[110px]"></div>
+        <!-- Нижнее бирюзово-розовое свечение -->
+        <div class="orb-2 absolute -bottom-24 right-1/5 w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] rounded-full bg-fuchsia-600/15 blur-[120px]"></div>
+        <!-- Центральный мягкий акцент -->
+        <div class="orb-3 absolute top-1/3 left-1/2 w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] rounded-full bg-cyan-500/10 blur-[100px]"></div>
+    </div>
+
+    <!-- Основной контейнер визитки -->
+    <main class="relative z-10 w-full max-w-[475px]">
+        <div class="main-glass-card rounded-[32px] p-6 sm:p-8 relative overflow-hidden">
+            
+            <!-- Верхняя декоративная световая полоса на грани карточки -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent"></div>
+
+            <!-- Блок профиля (Статичный аватар, Имя, Приветствие) -->
+            <header class="flex flex-col items-center text-center pt-2 mb-8 reveal delay-1">
+                <!-- Статичный аватар с мягкой неоновой обводкой -->
+                <div class="relative w-24 h-24 sm:w-28 sm:h-28 mb-5 group">
+                    <!-- Внешнее рассеянное свечение -->
+                    <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-cyan-500/30 via-indigo-500/30 to-rose-500/30 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    
+                    <!-- Статичная градиентная рамка -->
+                    <div class="avatar-frame relative w-full h-full rounded-full p-[2.5px]">
+                        <div class="w-full h-full rounded-full bg-[#090a10] flex items-center justify-center relative overflow-hidden">
+                            <!-- Внутренний градиентный блик (виден как fallback, если фото не загружено) -->
+                            <div id="avatar-fallback" class="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_30%_25%,rgba(99,102,241,0.38),transparent_72%)]">
+                                <span class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white select-none">
+                                    M
+                                </span>
+                            </div>
+                            <!-- Чтобы поставить своё фото: положи avatar.png рядом с index.html -->
+                            <img id="avatar" src="avatar.png" alt="Manszarr"
+                                 onload="document.getElementById('avatar-fallback').style.display='none';"
+                                 onerror="this.style.display='none';"
+                                 class="relative z-10 w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Имя автора -->
+                <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-shimmer mb-1.5">
+                    Manszarr
+                </h1>
+                <p class="text-xs font-medium tracking-widest uppercase text-indigo-300/80 mb-4">
+                    @manszarr
+                </p>
+
+                <!-- Приветственный текст -->
+                <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-300/95 max-w-[375px] bg-white/[0.025] border border-white/[0.06] rounded-2xl px-4 py-3">
+                    Привет, я видеоблогер <span class="text-white font-semibold">Manszarr</span>. Это вся информация про меня.
+                </p>
+            </header>
+
+            <!-- Список основных карточек соцсетей и поддержки -->
+            <nav aria-label="Основные ссылки Манзара" class="flex flex-col gap-3.5">
+                
+                <!-- 1. YouTube -->
+                <a href="https://youtube.com/@manszarr" target="_blank" rel="noopener noreferrer"
+                   class="social-card card-youtube group flex items-center justify-between p-3.5 sm:p-4 reveal delay-2">
+                    <div class="relative z-10 flex items-center gap-3.5 sm:gap-4 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-[#FF0033]/15 border border-[#FF0033]/30 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#FF0033]/25 transition-all duration-300 shadow-[0_0_20px_rgba(255,0,51,0.2)]">
+                            <svg class="w-6 h-6 text-[#FF1E42]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[15px] sm:text-base font-semibold text-white group-hover:text-rose-100 transition-colors truncate">
+                                Мой YouTube
+                            </div>
+                            <div class="card-subtitle text-xs text-zinc-400 group-hover:text-zinc-300 transition-colors truncate">
+                                Видео, стримы и шортсы • @manszarr
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-arrow relative z-10 w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:bg-[#FF0033]/20 group-hover:border-[#FF0033]/40 transition-all duration-300 shrink-0 ml-2">
+                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 2. TikTok -->
+                <a href="https://www.tiktok.com/@manszarr" target="_blank" rel="noopener noreferrer"
+                   class="social-card card-tiktok group flex items-center justify-between p-3.5 sm:p-4 reveal delay-3">
+                    <div class="relative z-10 flex items-center gap-3.5 sm:gap-4 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-[#00F2EA]/12 border border-[#00F2EA]/30 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#00F2EA]/20 transition-all duration-300 shadow-[0_0_20px_rgba(0,242,234,0.18)]">
+                            <svg class="w-6 h-6 text-white drop-shadow-[1.5px_1.5px_0px_#FF0050]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[15px] sm:text-base font-semibold text-white group-hover:text-cyan-100 transition-colors truncate">
+                                Мой TikTok
+                            </div>
+                            <div class="card-subtitle text-xs text-zinc-400 group-hover:text-zinc-300 transition-colors truncate">
+                                Короткие ролики и клипы • @manszarr
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-arrow relative z-10 w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:bg-[#00F2EA]/20 group-hover:border-[#00F2EA]/40 transition-all duration-300 shrink-0 ml-2">
+                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 3. Telegram (основной канал) -->
+                <a href="https://t.me/Manszarr" target="_blank" rel="noopener noreferrer"
+                   class="social-card card-telegram group flex items-center justify-between p-3.5 sm:p-4 reveal delay-4">
+                    <div class="relative z-10 flex items-center gap-3.5 sm:gap-4 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-[#26A5E4]/15 border border-[#26A5E4]/30 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#26A5E4]/25 transition-all duration-300 shadow-[0_0_20px_rgba(38,165,228,0.2)]">
+                            <svg class="w-6 h-6 text-[#38BDF8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[15px] sm:text-base font-semibold text-white group-hover:text-sky-100 transition-colors truncate">
+                                Мой Telegram
+                            </div>
+                            <div class="card-subtitle text-xs text-zinc-400 group-hover:text-zinc-300 transition-colors truncate">
+                                Новости, анонсы и общение • @Manszarr
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-arrow relative z-10 w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:bg-[#26A5E4]/20 group-hover:border-[#26A5E4]/40 transition-all duration-300 shrink-0 ml-2">
+                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 4. Roblox -->
+                <a href="https://www.roblox.com/share?code=6b5d1be0bd74454eb831b7c0cdd64ba1&type=Profile&source=ProfileShare" target="_blank" rel="noopener noreferrer"
+                   class="social-card card-roblox group flex items-center justify-between p-3.5 sm:p-4 reveal delay-5">
+                    <div class="relative z-10 flex items-center gap-3.5 sm:gap-4 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-400/15 border border-indigo-300/30 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-indigo-400/25 transition-all duration-300 shadow-[0_0_20px_rgba(165,180,252,0.2)]">
+                            <svg class="w-6 h-6 text-indigo-100" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 15.354l-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.289z"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[15px] sm:text-base font-semibold text-white group-hover:text-indigo-100 transition-colors truncate">
+                                Мой Roblox
+                            </div>
+                            <div class="card-subtitle text-xs text-zinc-400 group-hover:text-zinc-300 transition-colors truncate">
+                                Игровой профиль • Manszarr
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-arrow relative z-10 w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:bg-indigo-400/20 group-hover:border-indigo-300/40 transition-all duration-300 shrink-0 ml-2">
+                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Клан в Kemerovo RP -->
+                <a href="https://kem-rp.com/clan/klan-manszarr-s?invite=32df5aae319bff3401a71ceda04a37551da56319efa5bd09" target="_blank" rel="noopener noreferrer"
+                   class="social-card card-clan group flex items-center justify-between p-3.5 sm:p-4 reveal delay-6">
+                    <div class="relative z-10 flex items-center gap-3.5 sm:gap-4 min-w-0">
+                        <!-- Минималистичная векторная иконка клана: рамка с тремя силуэтами участников -->
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-200/12 border border-zinc-300/30 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-zinc-200/20 transition-all duration-300 shadow-[0_0_20px_rgba(212,216,226,0.18)]">
+                            <svg class="w-6 h-6 text-zinc-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2.5" y="3.5" width="19" height="17" rx="3.5" fill="rgba(212, 216, 226, 0.12)"/>
+                                <circle cx="12" cy="9.2" r="1.85" fill="currentColor" stroke="none"/>
+                                <path d="M8.7 16.5c0-1.75 1.48-3.1 3.3-3.1s3.3 1.35 3.3 3.1" fill="currentColor" stroke="none"/>
+                                <circle cx="7.4" cy="10.1" r="1.45" fill="currentColor" stroke="none" opacity="0.78"/>
+                                <path d="M5 16.2c0-1.35 1.05-2.45 2.4-2.45.45 0 .88.12 1.25.34-.65.62-1.05 1.42-1.05 2.11H5z" fill="currentColor" stroke="none" opacity="0.78"/>
+                                <circle cx="16.6" cy="10.1" r="1.45" fill="currentColor" stroke="none" opacity="0.78"/>
+                                <path d="M19 16.2c0-1.35-1.05-2.45-2.4-2.45-.45 0-.88.12-1.25.34.65.62 1.05 1.42 1.05 2.11H19z" fill="currentColor" stroke="none" opacity="0.78"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[15px] sm:text-base font-semibold text-white group-hover:text-zinc-100 transition-colors truncate">
+                                Клан Manszarr’s ❤️
+                            </div>
+                            <div class="card-subtitle text-xs text-zinc-400 group-hover:text-zinc-300 transition-colors truncate">
+                                Официальный клан в Kemerovo RP • Владелец Manszarr
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-arrow relative z-10 w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:bg-zinc-200/18 group-hover:border-zinc-200/45 transition-all duration-300 shrink-0 ml-2">
+                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 5. DonationAlerts (Поддержать автора) -->
+                <a href="https://www.donationalerts.com/c/manszarr" target="_blank" rel="noopener noreferrer"
+                   class="social-card card-donate group flex items-center justify-between p-3.5 sm:p-4 reveal delay-6">
+                    <div class="relative z-10 flex items-center gap-3.5 sm:gap-4 min-w-0">
+                        <!-- Минималистичный векторный логотип DonationAlerts (облачко-буква D с восклицательным знаком) -->
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-400/35 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-amber-300/60 transition-all duration-300 shadow-[0_0_22px_rgba(245,158,11,0.24)]">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2 2.5C5.25 2.5 4.46 3.21 4.35 4.15L2.95 16.25C2.82 17.36 3.69 18.33 4.81 18.33H6.15L5.45 22.1L10.35 18.33H14.55C15.12 18.33 15.67 18.12 16.1 17.74L19.65 14.55C20.13 14.12 20.43 13.52 20.49 12.88L21.02 7.55C21.09 6.84 20.82 6.14 20.29 5.66L17.65 3.25C17.22 2.86 16.66 2.64 16.08 2.63L6.2 2.5ZM8.55 6.45H14.35C14.78 6.45 15.19 6.62 15.5 6.92L16.75 8.12C17.09 8.45 17.26 8.91 17.21 9.38L16.92 12.15C16.88 12.57 16.68 12.96 16.36 13.24L14.85 14.55C14.55 14.81 14.17 14.95 13.78 14.95H7.65C7.17 14.95 6.8 14.53 6.86 14.05L7.68 7.22C7.74 6.78 8.11 6.45 8.55 6.45ZM11.2 8.2H13.1V11.65H11.2V8.2ZM11.2 12.55H13.1V14.05H11.2V12.55Z" fill="url(#da-logo-grad)"/>
+                                <defs>
+                                    <linearGradient id="da-logo-grad" x1="3" y1="2.5" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#FFB020"/>
+                                        <stop offset="1" stop-color="#FF6B00"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[15px] sm:text-base font-semibold text-white group-hover:text-amber-100 transition-colors truncate">
+                                Поддержать автора
+                            </div>
+                            <div class="card-subtitle text-xs text-amber-300/80 group-hover:text-amber-200 transition-colors truncate">
+                                Поддержать донатом • DonationAlerts
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-arrow relative z-10 w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-amber-200 group-hover:bg-amber-500/20 group-hover:border-amber-400/45 transition-all duration-300 shrink-0 ml-2">
+                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+            </nav>
+
+            <!-- Разделитель перед блоком сотрудничества -->
+            <div class="my-7 flex items-center gap-3 reveal delay-7">
+                <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/15 to-white/10"></div>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
+                    Сотрудничество и реклама
+                </span>
+                <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-white/15 to-white/10"></div>
+            </div>
+
+            <!-- Блок сотрудничества -->
+            <section aria-label="Сотрудничество и реклама" class="flex flex-col gap-3.5 reveal delay-8">
+                
+                <!-- 1. Приоритетный способ: Telegram-бот -->
+                <a href="https://t.me/Manszarr_Cooperation_bot" target="_blank" rel="noopener noreferrer"
+                   class="social-card card-coop-bot group flex items-center justify-between p-3.5 sm:p-4">
+                    <div class="relative z-10 flex items-center gap-3.5 sm:gap-4 min-w-0">
+                        <!-- Минималистичная векторная иконка мегафона в едином неоновом стиле -->
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500/25 to-sky-500/20 border border-violet-400/40 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-violet-300/70 transition-all duration-300 shadow-[0_0_24px_rgba(139,92,246,0.28)]">
+                            <svg class="w-6 h-6 text-violet-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 4.5L9.5 8.5H5.5C4.12 8.5 3 9.62 3 11V12C3 13.38 4.12 14.5 5.5 14.5H9.5L18 18.5V4.5Z" fill="rgba(139, 92, 246, 0.22)"/>
+                                <path d="M6.5 14.5L8.2 19.3C8.45 20 9.1 20.45 9.85 20.45H10.6C11.45 20.45 12.05 19.62 11.8 18.8L10.4 14.5"/>
+                                <path d="M21 9.5C21.65 10.2 22 11.08 22 12C22 12.92 21.65 13.8 21 14.5"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <!-- Бейдж приоритета -->
+                            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 mb-1 rounded-full bg-violet-500/20 border border-violet-400/35 text-[10px] font-semibold tracking-wide text-violet-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-violet-300 animate-pulse"></span>
+                                <span>В приоритете • Отвечаю быстрее всего</span>
+                            </div>
+                            <div class="text-[15px] sm:text-base font-semibold text-white group-hover:text-violet-100 transition-colors truncate">
+                                Написать в Telegram-бота
+                            </div>
+                            <div class="card-subtitle text-xs text-zinc-400 group-hover:text-zinc-300 transition-colors truncate">
+                                @Manszarr_Cooperation_bot
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-arrow relative z-10 w-9 h-9 rounded-xl bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-violet-200 group-hover:text-white group-hover:bg-violet-500/30 group-hover:border-violet-300/50 transition-all duration-300 shrink-0 ml-2">
+                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 2. Второй способ: Электронная почта (mailto + отдельная кнопка копирования) -->
+                <div class="social-card card-coop-mail group flex items-center justify-between p-3.5 sm:p-4">
+                    <!-- Основная кликабельная область mailto: -->
+                    <a href="mailto:krutovchubac@mail.ru" class="relative z-10 flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1 pr-2">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/12 border border-emerald-400/30 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-emerald-500/20 transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.16)]">
+                            <svg class="w-6 h-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="3" fill="rgba(16,185,129,0.12)"/>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[15px] sm:text-base font-semibold text-white group-hover:text-emerald-100 transition-colors truncate">
+                                krutovchubac@mail.ru
+                            </div>
+                            <div class="card-subtitle text-xs text-zinc-400 group-hover:text-zinc-300 transition-colors truncate">
+                                Отвечаю реже, чем в Telegram
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Отдельная кнопка «Скопировать адрес» -->
+                    <button id="copy-mail-btn" type="button" data-email="krutovchubac@mail.ru" title="Скопировать адрес почты"
+                            class="relative z-20 w-10 h-10 rounded-xl bg-white/[0.05] hover:bg-emerald-500/20 active:scale-95 border border-white/[0.08] hover:border-emerald-400/45 flex items-center justify-center text-zinc-300 hover:text-emerald-200 transition-all duration-200 shrink-0 cursor-pointer">
+                        <svg id="copy-mail-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Нижний футер карточки -->
+            <footer class="mt-8 pt-5 border-t border-white/[0.06] flex items-center justify-between text-[11px] sm:text-xs text-zinc-500 reveal delay-8">
+                <span id="copyright-year">© 2026 Manszarr</span>
+                <button id="fx-toggle" type="button" class="inline-flex items-center gap-1.5 text-zinc-400 hover:text-indigo-300 transition-colors cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                    <span id="fx-label">Анимация: Макс</span>
+                </button>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Всплывающее уведомление (Toast) при копировании почты -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-50 transition-all duration-300 ease-out">
+        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#121420]/95 backdrop-blur-xl border border-emerald-400/35 shadow-[0_10px_40px_rgba(0,0,0,0.85)] text-sm font-medium text-white">
+            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </span>
+            <span>Почта скопирована!</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 0. Автоматическое обновление диапазона лет в копирайте (2026 или 2026–текущий год)
+         */
+        const copyrightEl = document.getElementById('copyright-year');
+        if (copyrightEl) {
+            const startYear = 2026;
+            const currentYear = new Date().getFullYear();
+            copyrightEl.textContent = currentYear > startYear
+                ? `© ${startYear}–${currentYear} Manszarr`
+                : `© ${startYear} Manszarr`;
+        }
+
+        /**
+         * 1. Раскрытие обрезанного описания на узких экранах при первом нажатии на карточку
+         */
+        const allCards = document.querySelectorAll('.social-card');
+
+        function collapseAllCards(exceptCard = null) {
+            allCards.forEach((c) => {
+                if (c !== exceptCard) {
+                    c.classList.remove('is-expanded');
+                }
+            });
+        }
+
+        allCards.forEach((card) => {
+            const linkEl = card.tagName === 'A' ? card : card.querySelector('a');
+            const subtitleEl = card.querySelector('.card-subtitle');
+
+            if (linkEl && subtitleEl) {
+                linkEl.addEventListener('click', (e) => {
+                    // Проверяем, обрезан ли текст описания троеточием прямо сейчас
+                    const isTruncated = !card.classList.contains('is-expanded') &&
+                        (subtitleEl.scrollWidth > subtitleEl.clientWidth + 1);
+
+                    if (isTruncated) {
+                        e.preventDefault();
+                        collapseAllCards(card);
+                        card.classList.add('is-expanded');
+                    }
+                    // Если текст уже раскрыт или полностью помещается на широком экране — переход срабатывает сразу
+                });
+            }
+        });
+
+        // Сворачиваем раскрытую карточку при клике/тапе мимо неё
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.social-card')) {
+                collapseAllCards();
+            }
+        });
+
+        /**
+         * 2. Интерактивный 3D-наклон и эффект светового прожектора на карточках соцсетей
+         */
+        allCards.forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // Координаты для светового пятна
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+
+                // Лёгкий 3D-наклон (до 4 градусов)
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -4;
+                const rotateY = ((x - centerX) / centerX) * 4;
+
+                card.style.transform = `perspective(800px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            });
+        });
+
+        /**
+         * 2. Кнопка быстрого копирования электронной почты в буфер обмена
+         */
+        const copyMailBtn = document.getElementById('copy-mail-btn');
+        const copyMailIcon = document.getElementById('copy-mail-icon');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        function showToast() {
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        if (copyMailBtn) {
+            copyMailBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const emailToCopy = copyMailBtn.getAttribute('data-email');
+                const tempInput = document.createElement('input');
+                tempInput.value = emailToCopy;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                    // Временно меняем иконку на галочку
+                    copyMailIcon.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+                    setTimeout(() => {
+                        copyMailIcon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+                    }, 2200);
+                } catch (err) {
+                    console.error('Ошибка копирования почты:', err);
+                }
+                document.body.removeChild(tempInput);
+            });
+        }
+
+        /**
+         * 3. Живой Canvas-фон с неоновыми частицами и созвездиями
+         */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        const fxToggle = document.getElementById('fx-toggle');
+        const fxLabel = document.getElementById('fx-label');
+
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        let highEffects = true;
+        const mouse = { x: -9999, y: -9999, radius: 150 };
+
+        const colors = [
+            'rgba(99, 102, 241, 0.75)',  // Индиго
+            'rgba(0, 242, 234, 0.65)',   // Циан
+            'rgba(236, 72, 153, 0.65)',  // Неон-розовый
+            'rgba(255, 255, 255, 0.45)'  // Белый блик
+        ];
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 0.7;
+                this.speedX = (Math.random() - 0.5) * 0.45;
+                this.speedY = (Math.random() - 0.5) * 0.45;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                const multiplier = highEffects ? 1 : 0.35;
+                this.x += this.speedX * multiplier;
+                this.y += this.speedY * multiplier;
+
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+
+                // Мягкое отталкивание от курсора
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < mouse.radius && dist > 0) {
+                    const force = (mouse.radius - dist) / mouse.radius;
+                    this.x -= (dx / dist) * force * 1.4;
+                    this.y -= (dy / dist) * force * 1.4;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const density = highEffects ? 16000 : 32000;
+            const count = Math.min(Math.floor((width * height) / density), 75);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            const maxDist = highEffects ? 125 : 85;
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const dist = Math.hypot(dx, dy);
+
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * (highEffects ? 0.18 : 0.08);
+                        ctx.strokeStyle = `rgba(139, 92, 246, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseleave', () => {
+            mouse.x = -9999;
+            mouse.y = -9999;
+        });
+
+        fxToggle.addEventListener('click', () => {
+            highEffects = !highEffects;
+            fxLabel.textContent = highEffects ? 'Анимация: Макс' : 'Анимация: Спокойно';
+            initParticles();
+        });
+
+        window.onload = function () {
+            resizeCanvas();
+            animate();
+        };
+    </script>
+</body>
+</html>
